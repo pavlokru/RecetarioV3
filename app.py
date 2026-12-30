@@ -237,7 +237,7 @@ def modal_detalles_receta(receta):
 st.markdown("""
     <h1 style='color: #f59e0b; padding-bottom: 1rem; display: flex; align-items: center; gap: 10px;'>
         <span class='material-symbols-rounded icon-fill-accent' style='font-size: 3.5rem;'>skillet</span> 
-        Recetario Personalizado
+        Recetario Personssalizado
     </h1>
 """, unsafe_allow_html=True)
 

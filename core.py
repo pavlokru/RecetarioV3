@@ -3,6 +3,7 @@ import sqlite3
 import json
 import os
 
+
 class CatalogEngine:
     def __init__(self, db_path="data/catalogo.db"):
         self.db_path = db_path
@@ -11,7 +12,7 @@ class CatalogEngine:
 
     def _get_connection(self):
         conn = sqlite3.connect(self.db_path)
-        conn.row_factory = sqlite3.Row 
+        conn.row_factory = sqlite3.Row
         return conn
 
     def _init_db(self):
@@ -47,14 +48,22 @@ class CatalogEngine:
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """
                 for r in recetario_base:
-                    cursor.execute(query_insert, (
-                        r.get("nombre"), r.get("categoria"), r.get("origen"),
-                        r.get("dificultad"), r.get("tiempo_preparacion_min"), r.get("porciones"),
-                        json.dumps(r.get("ingredientes") or []), 
-                        json.dumps(r.get("pasos") or []),
-                        json.dumps(r.get("etiquetas") or []), 
-                        r.get("nota"), r.get("imagen_url")
-                    ))
+                    cursor.execute(
+                        query_insert,
+                        (
+                            r.get("nombre"),
+                            r.get("categoria"),
+                            r.get("origen"),
+                            r.get("dificultad"),
+                            r.get("tiempo_preparacion_min"),
+                            r.get("porciones"),
+                            json.dumps(r.get("ingredientes") or []),
+                            json.dumps(r.get("pasos") or []),
+                            json.dumps(r.get("etiquetas") or []),
+                            r.get("nota"),
+                            r.get("imagen_url"),
+                        ),
+                    )
                 conn.commit()
 
     def obtener_todos(self):
@@ -72,7 +81,10 @@ class CatalogEngine:
         """
         termino_like = f"%{termino}%"
         with self._get_connection() as conn:
-            cursor = conn.execute(query, (termino_like, termino_like, termino_like, termino_like, termino_like))
+            cursor = conn.execute(
+                query,
+                (termino_like, termino_like, termino_like, termino_like, termino_like),
+            )
             return [dict(row) for row in cursor.fetchall()]
 
     def crear_receta(self, datos):
@@ -83,14 +95,22 @@ class CatalogEngine:
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """
         with self._get_connection() as conn:
-            conn.execute(query, (
-                datos.get("nombre"), datos.get("categoria"), datos.get("origen"),
-                datos.get("dificultad"), datos.get("tiempo_preparacion_min"), datos.get("porciones"),
-                json.dumps(datos.get("ingredientes") or []), 
-                json.dumps(datos.get("pasos") or []),
-                json.dumps(datos.get("etiquetas") or []), 
-                datos.get("nota"), datos.get("imagen_url")
-            ))
+            conn.execute(
+                query,
+                (
+                    datos.get("nombre"),
+                    datos.get("categoria"),
+                    datos.get("origen"),
+                    datos.get("dificultad"),
+                    datos.get("tiempo_preparacion_min"),
+                    datos.get("porciones"),
+                    json.dumps(datos.get("ingredientes") or []),
+                    json.dumps(datos.get("pasos") or []),
+                    json.dumps(datos.get("etiquetas") or []),
+                    datos.get("nota"),
+                    datos.get("imagen_url"),
+                ),
+            )
             conn.commit()
 
     def actualizar_receta(self, receta_id, datos):
@@ -102,15 +122,23 @@ class CatalogEngine:
         WHERE id = ?
         """
         with self._get_connection() as conn:
-            conn.execute(query, (
-                datos.get("nombre"), datos.get("categoria"), datos.get("origen"),
-                datos.get("dificultad"), datos.get("tiempo_preparacion_min"), datos.get("porciones"),
-                json.dumps(datos.get("ingredientes") or []), 
-                json.dumps(datos.get("pasos") or []),
-                json.dumps(datos.get("etiquetas") or []), 
-                datos.get("nota"), datos.get("imagen_url"),
-                receta_id
-            ))
+            conn.execute(
+                query,
+                (
+                    datos.get("nombre"),
+                    datos.get("categoria"),
+                    datos.get("origen"),
+                    datos.get("dificultad"),
+                    datos.get("tiempo_preparacion_min"),
+                    datos.get("porciones"),
+                    json.dumps(datos.get("ingredientes") or []),
+                    json.dumps(datos.get("pasos") or []),
+                    json.dumps(datos.get("etiquetas") or []),
+                    datos.get("nota"),
+                    datos.get("imagen_url"),
+                    receta_id,
+                ),
+            )
             conn.commit()
 
     def eliminar_receta(self, receta_id):

@@ -1,4 +1,4 @@
-# 🍳 Recetario V2 Ultra Ligero
+# 🍳 Recetario V3 Ultra Ligero
 
 Una aplicación web monolítica y minimalista para la gestión completa de recetas de cocina. Diseñada bajo la premisa de ser "Ultra Ligera", consolida el frontend y backend en una única interfaz reactiva, eliminando la necesidad de APIs externas, modelos pesados de IA u ORMs complejos.
 
